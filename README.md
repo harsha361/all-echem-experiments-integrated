@@ -10,7 +10,7 @@ The goal is to replace repetitive manual electrode positioning and measurement w
 - **Potentiostat integration** — runs PalmSens measurements (cyclic voltammetry, open-circuit potential, chronoamperometry) synchronized with printer movements.
 - **Workflow orchestration** — motion and measurement steps are implemented as **PyironFlow / pyiron nodes**, turning a notebook experiment into a directed, reusable workflow with explicit inputs and outputs.
 - **Calibration and validation** — dedicated sanity-check and demo scripts (`workflow_move_sanity.py`, `real_printer_demo.py`, printer control-panel notebook) verify movement and measurement behaviour before a full run.
-- **Analysis notebooks** — plotting notebooks for CV (`plot_cv.ipynb`), OCP (`plot_ocp.ipynb`) and chronoamperometry (`plot_chronoamperometry.ipynb`) visualize the recorded data.
+- **Analysis scripts** — plotting scripts for CV (`plot_cv.py`), OCP (`plot_ocp.py`) and chronoamperometry (`plot_chronoamperometry.py`) visualize the recorded data.
 - **FAIR-oriented practice** — a pinned conda environment (`pyironflow_env.yml`), version-controlled workflows and stored outputs/screenshots make runs reproducible and auditable rather than dependent on one operator's memory.
 
 ## Screenshots
@@ -31,7 +31,7 @@ PyironFlow workflow (pyiron_nodes/, pyironflow/)
         +-- PalmSens nodes ---> PalmSens potentiostat (CV / OCP / CA)
         |
         +-- Outputs ----------> output/, electrochem_measurement_workflow/
-                                analysis notebooks (plot_cv / plot_ocp / plot_chronoamperometry)
+                                analysis scripts (plot_cv.py / plot_ocp.py / plot_chronoamperometry.py)
 ```
 
 ## Repository layout
@@ -46,8 +46,8 @@ palmsens_printer_integrated with heights.ipynb   integrated motion + measurement
 pyiron_node_printer_movements.ipynb        printer movement as workflow nodes
 pyiron_node_printer_movement with palmsens.ipynb integrated node workflow
 printer_control_panel.ipynb                manual control / calibration panel
-plot_cv.ipynb, plot_ocp.ipynb,
-plot_chronoamperometry.ipynb               result plotting
+plot_cv.py, plot_ocp.py,
+plot_chronoamperometry.py                  result plotting
 real_printer_demo.py                       hardware demo
 workflow_move_sanity.py                    movement sanity check
 pyironflow_env.yml                         pinned conda environment
@@ -69,7 +69,7 @@ Then, with the Ender-3 and PalmSens connected:
 1. Run `workflow_move_sanity.py` to verify printer movement.
 2. Open `printer_control_panel.ipynb` for manual positioning and calibration.
 3. Run the integrated workflow in `palmsens_printer_integrated with heights.ipynb` or the PyironFlow node notebooks.
-4. Plot results with `plot_cv.ipynb`, `plot_ocp.ipynb` or `plot_chronoamperometry.ipynb`.
+4. Plot results with `plot_cv.py`, `plot_ocp.py` or `plot_chronoamperometry.py`.
 
 ## Tech stack
 
